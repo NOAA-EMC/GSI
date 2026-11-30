@@ -1,9 +1,10 @@
 help([[
 ]])
 
-prepend_path("MODULEPATH", "/lfs/work/alexander_richert/stack/spack-stack/envs/g2-3.4.5-oneapi-2026.1.0-addon/modules_flat/Core")
+prepend_path("MODULEPATH", "/opt/intel/oneapi/mpi/2021.18/etc/modulefiles/mpi")
+prepend_path("MODULEPATH", "/lfs/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/modules_flat/Core")
 
-load("2021.18")
+load("mpi/2021.18")
 load("cmake/3.31.11")
 load("python/3.11.15")
 
@@ -19,7 +20,7 @@ local sfcio_ver=os.getenv("sfcio_ver") or "1.4.2"
 local nemsio_ver=os.getenv("nemsio_ver") or "2.5.5"
 local wrf_io_ver=os.getenv("wrf_io_ver") or "1.3.0"
 local ncio_ver=os.getenv("ncio_ver") or "1.1.2"
-local crtm_ver=os.getenv("crtm_ver") or "2.4.0.1"
+local crtm_ver=os.getenv("crtm_ver") or "2.4.0.1-flagfix"
 local crtm_fix_ver=os.getenv("crtm_fix_ver") or "2.4.0.1_emc"
 local ncdiag_ver=os.getenv("ncdiag_ver") or "1.1.3"
 
