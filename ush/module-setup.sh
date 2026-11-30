@@ -36,6 +36,13 @@ elif [[ $MACHINE_ID = container ]] ; then
     fi
     module purge
 
+elif [[ $MACHINE_ID = aws-ec2 ]] ; then
+    # We are on aws ec2
+    if ( ! eval module help > /dev/null 2>&1 ) ; then
+        source /usr/share/lmod/lmod/init/bash
+    fi
+    module purge
+
 elif [[ $MACHINE_ID = wcoss2 || $MACHINE_ID = acorn ]]; then
     # We are on WCOSS2 (cactus, dogwood, or acorn)
     module reset
@@ -46,6 +53,18 @@ elif [[ $MACHINE_ID = gaeac6 ]] ; then
         source /opt/cray/pe/lmod/lmod/init/bash
     fi
     module reset
+
+elif [[ $MACHINE_ID = nimbus ]] ; then
+    # We are on nimbus
+    # Source Intel oneAPI environment (disable unbound variable check temporarily)
+    set +u
+    source /opt/intel/oneapi/compiler/2026.1/env/vars.sh > /dev/null 2>&1
+    source /opt/intel/oneapi/mpi/2021.18/env/vars.sh > /dev/null 2>&1
+    set -u
+    if ( ! eval module help > /dev/null 2>&1 ) ; then
+        source /usr/share/lmod/lmod/init/bash
+    fi
+    module purge
 
 elif [[ $MACHINE_ID = derecho ]] ; then
     # We are on NCAR derecho
