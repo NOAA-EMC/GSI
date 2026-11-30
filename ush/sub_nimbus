@@ -133,7 +133,6 @@ echo "" >> $cfile
 
 echo "source /opt/intel/oneapi/compiler/2026.1/env/vars.sh" >> $cfile
 echo "source /opt/intel/oneapi/mpi/2021.18/env/vars.sh" >> $cfile
-echo "export ONEAPI_LD_PATH=\"\${LD_LIBRARY_PATH}\"" >> $cfile
 echo ". /usr/share/lmod/lmod/init/bash"     >> $cfile
 echo "module purge"                         >> $cfile
 echo "module use $modulefiles"              >> $cfile
