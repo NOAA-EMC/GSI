@@ -6,7 +6,7 @@ prepend_path("MODULEPATH", "/lfs/work/alexander_richert/stack/spack-stack/envs/c
 
 local stack_intel_mpi_ver=os.getenv("stack_intel_mpi_ver") or "2021.18"
 local cmake_ver=os.getenv("cmake_ver") or "3.31.11"
-local stack_python_ver=os.getenv("stack_python_ver") or "3.11.15"
+local python_ver=os.getenv("python_ver") or "3.11.15"
 local python_venv_ver=os.getenv("python_venv_ver") or "1.0"
 local py_setuptools_ver=os.getenv("py_setuptools_ver") or "73.0.1"
 local py_numpy_ver=os.getenv("py_numpy_ver") or "1.26.4"
@@ -14,7 +14,7 @@ local openblas_ver=os.getenv("openblas_ver") or "0.3.33"
 
 load(pathJoin("mpi", stack_intel_mpi_ver))
 load(pathJoin("cmake", cmake_ver))
-load(pathJoin("python", stack_python_ver))
+load(pathJoin("python", python_ver))
 
 local netcdf_c_ver=os.getenv("netcdf_c_ver") or "4.9.2"
 local netcdf_fortran_ver=os.getenv("netcdf_fortran_ver") or "4.6.1"
