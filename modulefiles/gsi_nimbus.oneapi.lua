@@ -4,9 +4,17 @@ help([[
 prepend_path("MODULEPATH", "/opt/intel/oneapi/mpi/2021.18/etc/modulefiles/mpi")
 prepend_path("MODULEPATH", "/lfs/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/modules_flat/Core")
 
-load("mpi/2021.18")
-load("cmake/3.31.11")
-load("python/3.11.15")
+local stack_intel_mpi_ver=os.getenv("stack_intel_mpi_ver") or "2021.18"
+local cmake_ver=os.getenv("cmake_ver") or "3.31.11"
+local stack_python_ver=os.getenv("stack_python_ver") or "3.11.15"
+local python_venv_ver=os.getenv("python_venv_ver") or "1.0"
+local py_setuptools_ver=os.getenv("py_setuptools_ver") or "73.0.1"
+local py_numpy_ver=os.getenv("py_numpy_ver") or "1.26.4"
+local openblas_ver=os.getenv("openblas_ver") or "0.3.33"
+
+load(pathJoin("mpi", stack_intel_mpi_ver))
+load(pathJoin("cmake", cmake_ver))
+load(pathJoin("python", stack_python_ver))
 
 local netcdf_c_ver=os.getenv("netcdf_c_ver") or "4.9.2"
 local netcdf_fortran_ver=os.getenv("netcdf_fortran_ver") or "4.6.1"
@@ -22,14 +30,14 @@ local wrf_io_ver=os.getenv("wrf_io_ver") or "1.3.0"
 local ncio_ver=os.getenv("ncio_ver") or "1.1.2"
 local crtm_ver=os.getenv("crtm_ver") or "2.4.0.1-flagfix"
 local crtm_fix_ver=os.getenv("crtm_fix_ver") or "2.4.0.1_emc"
-local ncdiag_ver=os.getenv("ncdiag_ver") or "1.1.3"
+local gsi_ncdiag_ver=os.getenv("gsi_ncdiag_ver") or "1.1.3"
 
 load(pathJoin("netcdf-c", netcdf_c_ver))
 load(pathJoin("netcdf-fortran", netcdf_fortran_ver))
 
-load("python-venv/1.0")
-load("py-setuptools/73.0.1")
-load("py-numpy/1.26.4")
+load(pathJoin("python-venv", python_venv_ver))
+load(pathJoin("py-setuptools", py_setuptools_ver))
+load(pathJoin("py-numpy", py_numpy_ver))
 load(pathJoin("bufr", bufr_ver))
 load(pathJoin("bacio", bacio_ver))
 load(pathJoin("w3emc", w3emc_ver))
@@ -42,9 +50,9 @@ load(pathJoin("ncio", ncio_ver))
 load(pathJoin("crtm", crtm_ver))
 load(pathJoin("crtm-fix", crtm_fix_ver))
 
-load(pathJoin("gsi-ncdiag", ncdiag_ver))
+load(pathJoin("gsi-ncdiag", gsi_ncdiag_ver))
 
-load("openblas/0.3.33")
+load(pathJoin("openblas", openblas_ver))
 
 setenv("CC","mpiicx")
 setenv("CXX","mpiicpx")
