@@ -534,7 +534,7 @@
 !                          this requires if_model_fed=.true. 
 !                          it works either an EnVar DA run or a GSI observer run.
 !  02-20-2024 yokota  - add MGBF-based localization
-!  2026-07-23  pondeca/morris - add station id match to duplogic
+!  2026-12-14  pondeca/morris - add station id match to duplogic
 !
 !EOP
 !-------------------------------------------------------------------------

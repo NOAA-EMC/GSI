@@ -34,10 +34,10 @@ subroutine setupmxtm(obsLL,odiagLL,lunin,mype,bwork,awork,nele,nobs,is,conv_diag
 !                                     time in analysis
 !
 !
-!   2026-09-16  pondeca/morris - duplicate check code refactored into dupcheckmod;
-!                                  use true lat/lon values (ilate/ilone) with epsdup/epsdup_2
-!                                  station matching to allow slight lat/lon differences b/w nearby
-!                                  stations and to support TAC/BUFR station id match option
+!   2026-12-14  pondeca/morris - duplicate check code refactored into dupcheckmod;
+!                                use true lat/lon values (ilate/ilone) with epsdup/epsdup_2
+!                                station matching to allow slight lat/lon differences b/w nearby
+!                                stations and to support TAC/BUFR station id match option
 !   input argument list:
 !     lunin    - unit from which to read observations
 !     mype     - mpi task id
