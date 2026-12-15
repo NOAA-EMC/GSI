@@ -284,7 +284,7 @@ intgps.f90
 intgust.f90
 inthowv.f90
 intjcmod.f90
-intjo.f90
+intjo.F90
 intlag.f90
 intlcbas.f90
 intlight.f90
@@ -615,7 +615,7 @@ stpgps.f90
 stpgust.f90
 stphowv.f90
 stpjcmod.f90
-stpjo.f90
+stpjo.F90
 stplcbas.f90
 stplight.f90
 stplwcp.f90
