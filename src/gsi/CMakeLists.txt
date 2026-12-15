@@ -17,11 +17,11 @@ if(NOT CMAKE_BUILD_TYPE MATCHES "^(Debug|Release|RelWithDebInfo|MinSizeRel)$")
   set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS "Debug" "Release" "MinSizeRel" "RelWithDebInfo")
 endif()
 
-if(NOT CMAKE_C_COMPILER_ID MATCHES "^(GNU|Intel|Clang|AppleClang)$")
+if(NOT CMAKE_C_COMPILER_ID MATCHES "^(GNU|Intel|Clang|AppleClang|IntelLLVM)$")
   message(WARNING "${CMAKE_C_COMPILER_ID} is not supported.")
 endif()
 
-if(NOT CMAKE_Fortran_COMPILER_ID MATCHES "^(GNU|Intel)$")
+if(NOT CMAKE_Fortran_COMPILER_ID MATCHES "^(GNU|Intel|IntelLLVM)$")
   message(WARNING "${CMAKE_Fortran_COMPILER_ID} is not supported.")
 endif()
 
@@ -128,6 +128,9 @@ list(APPEND GSI_C_defs
 list(APPEND GSI_Fortran_defs _REAL8_)
 if(CMAKE_Fortran_COMPILER_ID MATCHES "^(Intel)$")
   list(APPEND GSI_Fortran_defs POUND_FOR_STRINGIFY)
+endif()
+if(CMAKE_Fortran_COMPILER_ID MATCHES "^(IntelLLVM)$")
+  list(APPEND GSI_Fortran_defs INTEL_ONEAPI)
 endif()
 if(USE_GSDCLOUD)
   list(APPEND GSI_Fortran_defs RR_CLOUDANALYSIS)
