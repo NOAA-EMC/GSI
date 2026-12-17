@@ -176,8 +176,10 @@ subroutine dupcheck(nobs, nele, data, muse, dup, &
 
   kloop: do k=1,nobs
 
-!    Determine if pressure check applies for this observation
-!    (requires both ipres and skip_pres_check to be present)
+!   Determine if pressure values must match for duplicate obs to be flagged in duplogic.
+!   Not all variables have associated ipres values (e.g., cldch, vis).
+!   (requires both ipres and skip_pres_check to be present)
+!   if skip_pres_check=.true., then set apply_pres_k=.false. (and vice versa)
     if (present(skip_pres_check) .and. present(ipres)) then
        apply_pres_k = .not. skip_pres_check(k)
     else
