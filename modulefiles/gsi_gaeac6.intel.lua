@@ -7,12 +7,14 @@ local python_ver=os.getenv("python_ver") or "3.11"
 local stack_intel_ver=os.getenv("stack_intel_ver") or "2025.2.1"
 local stack_cray_mpich_ver=os.getenv("stack_cray_mpich_ver") or "8.1.32"
 local cmake_ver=os.getenv("cmake_ver") or "3.31.8"
+local crtm_ver=os.getenv("crtm_ver") or "3.1.3"
 local crtm_fix_ver=os.getenv("crtm_fix_ver") or "3.1.2.0"
 
 load(pathJoin("stack-intel-oneapi-compilers", stack_intel_ver))
 load(pathJoin("stack-cray-mpich", stack_cray_mpich_ver))
 load(pathJoin("python", python_ver))
 load(pathJoin("cmake", cmake_ver))
+load(pathJoin("crtm", crtm_ver))
 
 load("gsi_common")
 

@@ -14,8 +14,7 @@ local sfcio_ver=os.getenv("sfcio_ver") or "1.4.2"
 local nemsio_ver=os.getenv("nemsio_ver") or "2.5.5"
 local wrf_io_ver=os.getenv("wrf_io_ver") or "1.3.0"
 local ncio_ver=os.getenv("ncio_ver") or "1.1.2"
-local crtm_ver=os.getenv("crtm_ver") or "3.1.3"
-local ncdiag_ver=os.getenv("ncdiag_ver") or "1.1.3"
+local gsi_ncdiag_ver=os.getenv("gsi_ncdiag_ver") or "1.1.3"
 local prod_util_ver=os.getenv("prod_util_ver") or "2.1.2"
 
 load(pathJoin("netcdf-c", netcdf_c_ver))
@@ -30,6 +29,5 @@ load(pathJoin("sfcio", sfcio_ver))
 load(pathJoin("nemsio", nemsio_ver))
 load(pathJoin("wrf-io", wrf_io_ver))
 load(pathJoin("ncio", ncio_ver))
-load(pathJoin("crtm", crtm_ver))
-load(pathJoin("gsi-ncdiag", ncdiag_ver))
+load(pathJoin("gsi-ncdiag", gsi_ncdiag_ver))
 load(pathJoin("prod_util", prod_util_ver))

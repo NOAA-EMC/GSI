@@ -7,12 +7,14 @@ local stack_oneapi_ver=os.getenv("stack_oneapi_ver") or "2025.3.1"
 local stack_impi_ver=os.getenv("stack_impi_ver") or "2021.17"
 local oneapi_mkl_ver=os.getenv("oneapi_mkl_ver") or "2025.3"
 local cmake_ver=os.getenv("cmake_ver") or "3.31.8"
+local crtm_ver=os.getenv("crtm_ver") or "3.1.3"
 local crtm_fix_ver=os.getenv("crtm_fix_ver") or "3.1.2.0"
 
 load(pathJoin("stack-intel-oneapi-compilers", stack_oneapi_ver))
 load(pathJoin("stack-intel-oneapi-mpi", stack_impi_ver))
 load(pathJoin("intel-oneapi-mkl", oneapi_mkl_ver))
 load(pathJoin("cmake", cmake_ver))
+load(pathJoin("crtm", crtm_ver))
 
 load("gsi_common")
 

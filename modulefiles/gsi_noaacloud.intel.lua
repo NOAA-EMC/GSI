@@ -10,6 +10,7 @@ local stack_intel_oneapi_mpi_ver=os.getenv("stack_intel_oneapi_mpi_ver") or "202
 local mkl_ver=os.getenv("mkl_ver") or "2024.2.1"
 local stack_python_ver=os.getenv("stack_python_ver") or "3.11.7"
 local cmake_ver=os.getenv("cmake_ver") or "3.27.9"
+local crtm_ver=os.getenv("crtm_ver") or "2.4.0.1"
 local crtm_fix_ver=os.getenv("crtm_fix_ver") or "2.4.0.2"
 
 load(pathJoin("gnu", gcc_ver))
@@ -18,6 +19,7 @@ load(pathJoin("stack-intel-oneapi-mpi", stack_intel_oneapi_mpi_ver))
 load(pathJoin("mkl", mkl_ver))
 load(pathJoin("stack-python", stack_python_ver))
 load(pathJoin("cmake", cmake_ver))
+load(pathJoin("crtm", crtm_ver))
 
 load("gsi_common")
 
