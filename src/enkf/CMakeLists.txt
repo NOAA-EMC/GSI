@@ -72,7 +72,7 @@ if(ENKF_MODE MATCHES "^(WRF|NMMB|FV3REG)$")
 endif()
 
 # See https://github.com/NOAA-EMC/NCEPLIBS-nemsio/pull/22
-target_link_libraries(nemsio::nemsio INTERFACE w3emc::w3emc_d bacio::bacio)
+target_link_libraries(nemsio::nemsio INTERFACE w3emc::w3emc_d)
 
 if(NOT TARGET gsi)
   find_package(gsi REQUIRED)

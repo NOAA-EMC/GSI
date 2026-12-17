@@ -85,7 +85,7 @@ if(TARGET crtm AND NOT TARGET crtm::crtm)
 endif()
 
 # See https://github.com/NOAA-EMC/NCEPLIBS-nemsio/pull/22
-target_link_libraries(nemsio::nemsio INTERFACE w3emc::w3emc_d bacio::bacio)
+target_link_libraries(nemsio::nemsio INTERFACE w3emc::w3emc_d)
 
 # GSD Cloud Analysis library dependency
 if(USE_GSDCLOUD)
