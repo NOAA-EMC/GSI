@@ -148,30 +148,27 @@ module qcmod
 !   def nrand        - hilbert premeter
 !
 ! following used for enhanced duplicate observation check:
-!   def epsdup                - tolerance of differences in lat or lon of obs location in duplicate obs check,
+!   def epsdup                - tolerance of differences in lat and/or lon of obs location in duplicate obs check,
 !                               used in Duplicate station matching based solely on lat/lon metadata
-!   def epsdup_2              - 2nd tolerance of differences in lat or lon,
-!                               used in Duplicate station matching based on station ID
-!   def i_dupobschk_enhanced  - controlling the usage of enhanced duplicate obs check, hereafter as 
-!                               "duplicate observation matching with station IDs"
+!   def epsdup_2              - 2nd tolerance of differences in lat and/or lon, used in Duplicate station matching
+!                               based on station ID in addition to lat/lon metadata. epsdup_2 is only applied if
+!                               i_dup_obschk_enhanced>0 (see below).
+!   def i_dupobschk_enhanced  - controlling the usage of enhanced duplicate obs check based on station ID and lat/lon
+!                               metadata, hereafter referred to as "duplicate observation matching with station IDs"
 !                               <=0: (means off): disable the duplicate obs matching with station IDs.
-!                                    duplicate obs matching is only based on location (lat/lon & pres if avialble)
+!                                    duplicate obs matching is only based on location (lat/lon & pres if available)
 !                                    (default: 0)
 !                               > 0: (means on ): enable the duplicate obs matching with Station IDs for all obs,
-!                                    including T/Q/W, Ps, gust, howv, cldch, etc.
-!                                    Considering the special dependency on observation types (k):
+!                                    Considering the special dependency on observation types:
 !                                    = 1: for T/Q/W, duplicate observation matching with station IDs is applied
-!                                         only to surface obs type of T/Q/W (k is in range of 180~199, 280~299);
-!                                         for all the other obs (gust, howv, cldch, etc.), duplicate observation
-!                                         matching with station IDsis applied to all type (any values of k)
+!                                         only to surface obs types (ob type is in range of 180~199, 280~299);
+!                                         for all other observed variables (gust, howv, cldch, etc.), duplicate obs
+!                                         matching with station IDs is applied to all obs types.
 !                                         Note: "=1" is recommended for running (3D)RTMA to enable this matching 
 !                                               with station IDs for surface type of observations
 !                                    > 1: duplicate obs matching with Station IDs is applied to all obs, and
-!                                         all obs type (any values of k). 
-!                                         So if >1, for T/Q/W, matching with station IDs is applied to surface
-!                                         and upper air obs(e.g., radiosonde, aircraft, sat-wind, etc.)
-!                                         Note: if more optional obs type dependencies about enhanced duplicate
-!                                               obs check, various values (e.g., 2, 3) can be set up.
+!                                         all obs types. For T/Q/W, duplicate obs matching with station IDs is
+!                                         applied to surface and upper air obs (e.g., radiosonde, aircraft, satwnd).
 !    def l_print_obsqc        - logical, to set verbose mode controlling less/more printout
 !                               = .false. verbose mode off (less printout, as default)
 !                               = .true., verbose mode on (more printout for debugging)

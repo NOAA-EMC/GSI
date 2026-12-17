@@ -35,17 +35,19 @@ subroutine dupcheck(nobs, nele, data, muse, dup, &
 ! subprogram:    dupcheck  perform duplicate observation check
 !   prgmmr: pondeca/morris  org: ncep/emc           date: 2026-09-16
 !
-! abstract: check for duplicate observations at same location using
-!           true lat/lon values (ilate/ilone) and station id matching.
+! abstract: In the input data, check for duplicate observations at same location
+!           using true lat/lon values (ilate/ilone) and an optional combination
+!           of station id matching and lat/lon values (ilate/ilone).
 !           duplicate stations can have lat/lon specs differing by as
-!           much as epsdup (~0.005 deg).  a station can also appear as
+!           much as epsdup (~0.005 deg). a station can also be reported as
 !           a TAC station and BUFR station with lat/lon specs differing
 !           by as much as epsdup_2 (~0.1 deg); the station id match
-!           option handles this situation.  with l_closeobs, only the
-!           observation closest to the analysis time is retained;
-!           otherwise a duplicate weighting scheme is applied.
+!           option handles this situation while allowing a smaller lat/lon
+!           tolerance to be used in the check based solely on lat/lon values.
 !           an optional pressure-level matching check can be applied
 !           per observation via the skip_pres_check argument.
+!           with l_closeobs, only the observation closest to the analysis time
+!           is retained; otherwise a duplicate weighting scheme is applied.
 !
 ! program history log:
 !   2026-09-16  pondeca/morris - original code extracted from setup routines
@@ -146,7 +148,7 @@ subroutine dupcheck(nobs, nele, data, muse, dup, &
      stn_kloop: do k=1,nobs
         ikx=nint(data(ikxx,k))
         itype=ictype(ikx)
-        if ( i_dupobschk_enhanced == 1 ) then ! dup obs matching with station ID for surface obs only
+        if ( i_dupobschk_enhanced == 1 ) then ! For T/Q/W, restrict station ID matching to surface obs only
            if ( trim(adjustl(obsname)) == 't' .or.                              &
                 trim(adjustl(obsname)) == 'q' .or.                              &
                 trim(adjustl(obsname)) == 'w' )  then
@@ -154,7 +156,7 @@ subroutine dupcheck(nobs, nele, data, muse, dup, &
            end if     
         end if
         stnid_main(k) = adjustl(cstn(k))      ! removing the leading space(s)
-!       if first blank was detected, set the following element(s) be space(s)
+!       if first blank was detected, set the following element(s) to space(s)
         stn_iloop: do i=1,7
            if (stnid_main(k)(i:i) == cblank) then
               stnid_main(k)(i+1:8) = cblank
@@ -189,7 +191,7 @@ subroutine dupcheck(nobs, nele, data, muse, dup, &
        duplogic_1=diff_late<=epsdup .and.  &   !duplicate stations can have lat/lon specs
                   diff_lone<=epsdup            !differing by as much as epsdup (~0.005 deg)
 
-       duplogic_2 = .false.                    ! initialised as no matching with sation ID
+       duplogic_2 = .false.                    ! initialised as no matching with station ID
        if (l_dupchk_2(k) .and. l_dupchk_2(l)) then
           duplogic_2=diff_late<=epsdup_2 .and.  & !station can appear as TAC station and BUFR station
                      diff_lone<=epsdup_2 .and.  & !with lat/lon specs differing by as much as epsdup_2 (~0.1 deg)
