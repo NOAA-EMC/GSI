@@ -147,6 +147,32 @@ module qcmod
 !                        criteria
 !   def nrand        - hilbert premeter
 !
+! following used for enhanced duplicate observation check:
+!   def epsdup                - tolerance of differences in lat and/or lon of obs location in duplicate obs check,
+!                               used in Duplicate station matching based solely on lat/lon metadata
+!   def epsdup_2              - 2nd tolerance of differences in lat and/or lon, used in Duplicate station matching
+!                               based on station ID in addition to lat/lon metadata. epsdup_2 is only applied if
+!                               i_dup_obschk_enhanced>0 (see below).
+!   def i_dupobschk_enhanced  - controlling the usage of enhanced duplicate obs check based on station ID and lat/lon
+!                               metadata, hereafter referred to as "duplicate observation matching with station IDs"
+!                               <=0: (means off): disable the duplicate obs matching with station IDs.
+!                                    duplicate obs matching is only based on location (lat/lon & pres if available)
+!                                    (default: 0)
+!                               > 0: (means on ): enable the duplicate obs matching with Station IDs for all obs,
+!                                    Considering the special dependency on observation types:
+!                                    = 1: for T/Q/W, duplicate observation matching with station IDs is applied
+!                                         only to surface obs types (ob type is in range of 180~199, 280~299);
+!                                         for all other observed variables (gust, howv, cldch, etc.), duplicate obs
+!                                         matching with station IDs is applied to all obs types.
+!                                         Note: "=1" is recommended for running (3D)RTMA to enable this matching 
+!                                               with station IDs for surface obs types
+!                                    > 1: duplicate obs matching with Station IDs is applied to all obs, and
+!                                         all obs types. For T/Q/W, duplicate obs matching with station IDs is
+!                                         applied to surface and upper air obs (e.g., radiosonde, aircraft, satwnd).
+!    def l_print_obsqc        - logical, to set verbose mode controlling less/more printout
+!                               = .false. verbose mode off (less printout, as default)
+!                               = .true., verbose mode on (more printout for debugging)
+!
 ! attributes:
 !   language: f90
 !   machine:  ibm rs/6000 sp
@@ -209,6 +235,9 @@ module qcmod
   public :: nrand 
   public :: airs_cads, cris_cads, iasi_cads, iasing_cads
   public :: sfcwndob_biasc
+  public :: epsdup, epsdup_2
+  public :: i_dupobschk_enhanced
+  public :: l_print_obsqc
 
   logical nlnqc_iter,njqc,vqc,nvqc,hub_norm
   logical noiqc
@@ -226,11 +255,14 @@ module qcmod
   logical cao_check
   logical airs_cads, cris_cads, iasi_cads, iasing_cads
   logical sfcwndob_biasc
+  logical l_print_obsqc
 
   character(10):: vadfile
   integer(i_kind) npres_print
   integer(i_kind) nrand
+  integer(i_kind) i_dupobschk_enhanced
   real(r_kind) dfact,dfact1,erradar_inflate,c_varqc
+  real(r_kind) epsdup, epsdup_2
   real(r_kind) varqc_iter
   real(r_kind) lat_c
   real(r_kind) pvis,pcldch,scale_cv,estvisoe,estcldchoe,vis_thres,cldch_thres
@@ -479,6 +511,11 @@ contains
     cris_cads   = .false.
     iasi_cads   = .false.
     iasing_cads = .false.
+
+    epsdup   = tiny_r_kind      ! tolerance used for Duplicate station matching based solely on lat/lon metadata
+    epsdup_2 = tiny_r_kind      ! tolerance 2 for Duplicate station matching based on station ID and lat/lon metadata
+    i_dupobschk_enhanced = 0    ! disable the duplicate obs matching with station ID, only with obs locations
+    l_print_obsqc = .false.     ! verbose mode off in obs-qc check
 
     return
   end subroutine init_qcvars
