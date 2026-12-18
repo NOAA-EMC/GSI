@@ -54,11 +54,25 @@ load(pathJoin("gsi-ncdiag", gsi_ncdiag_ver))
 
 load(pathJoin("openblas", openblas_ver))
 
+local ncio_root=os.getenv("ncio_ROOT")
+if ncio_root then
+  ncio_root=ncio_root:gsub("^/work/", "/lfs-c1b/work/")
+  setenv("ncio_ROOT", ncio_root)
+  prepend_path("CMAKE_PREFIX_PATH", ncio_root)
+  setenv("NCIO_INC", pathJoin(ncio_root, "include"))
+  setenv("NCIO_LIB", pathJoin(ncio_root, "lib64/libncio.a"))
+  setenv("NCIO_LIBDIR", pathJoin(ncio_root, "lib64/libncio.a"))
+end
+local cmake_prefix=os.getenv("CMAKE_PREFIX_PATH")
+if cmake_prefix then
+  setenv("CMAKE_PREFIX_PATH", cmake_prefix:gsub("/work/alexander_richert/", "/lfs-c1b/work/alexander_richert/"))
+end
+
 setenv("CC","mpiicx")
 setenv("CXX","mpiicpx")
 setenv("FC","mpiifx")
 
-local gsi_binary_source_dir=os.getenv("GSI_BINARY_SOURCE_DIR") or "/home/russ_treadon_hpc_noaa_gov/fix/gsi/20260224"
+local gsi_binary_source_dir=os.getenv("GSI_BINARY_SOURCE_DIR") or "/lfs-c1b/work/global-workflow-data/global_workflow_ics/fix/gsi/20251105"
 pushenv("GSI_BINARY_SOURCE_DIR", gsi_binary_source_dir)
 
 whatis("Description: GSI environment on Nimbus with Intel Compilers")
