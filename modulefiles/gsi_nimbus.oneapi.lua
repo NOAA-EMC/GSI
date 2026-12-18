@@ -2,6 +2,7 @@ help([[
 ]])
 
 prepend_path("MODULEPATH", "/opt/intel/oneapi/mpi/2021.18/etc/modulefiles/mpi")
+prepend_path("MODULEPATH", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/nco-sci-oneapi-2026.1.0/modules_flat/Core")
 prepend_path("MODULEPATH", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/g2-3.4.5-oneapi-2026.1.0-addon/modules_flat/Core")
 
 local stack_intel_mpi_ver=os.getenv("stack_intel_mpi_ver") or "2021.18"
@@ -48,7 +49,6 @@ load(pathJoin("nemsio", nemsio_ver))
 load(pathJoin("wrf-io", wrf_io_ver))
 load(pathJoin("ncio", ncio_ver))
 load(pathJoin("crtm", crtm_ver))
-load(pathJoin("crtm-fix", crtm_fix_ver))
 
 load(pathJoin("gsi-ncdiag", gsi_ncdiag_ver))
 
