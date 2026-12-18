@@ -2,7 +2,7 @@ help([[
 ]])
 
 prepend_path("MODULEPATH", "/opt/intel/oneapi/mpi/2021.18/etc/modulefiles/mpi")
-prepend_path("MODULEPATH", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/modules_flat/Core")
+prepend_path("MODULEPATH", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/g2-3.4.5-oneapi-2026.1.0-addon/modules_flat/Core")
 
 local stack_intel_mpi_ver=os.getenv("stack_intel_mpi_ver") or "2021.18"
 local cmake_ver=os.getenv("cmake_ver") or "3.31.11"
@@ -28,7 +28,7 @@ local sfcio_ver=os.getenv("sfcio_ver") or "1.4.2"
 local nemsio_ver=os.getenv("nemsio_ver") or "2.5.5"
 local wrf_io_ver=os.getenv("wrf_io_ver") or "1.3.0"
 local ncio_ver=os.getenv("ncio_ver") or "1.1.2"
-local crtm_ver=os.getenv("crtm_ver") or "2.4.0.1-flagfix"
+local crtm_ver=os.getenv("crtm_ver") or "2.4.0.1"
 local crtm_fix_ver=os.getenv("crtm_fix_ver") or "2.4.0.1_emc"
 local gsi_ncdiag_ver=os.getenv("gsi_ncdiag_ver") or "1.1.3"
 
@@ -57,15 +57,6 @@ load(pathJoin("openblas", openblas_ver))
 setenv("CC","mpiicx")
 setenv("CXX","mpiicpx")
 setenv("FC","mpiifx")
-
--- TODO:  Remove when official oneAPI crtm is updated on Nimbus
-prepend_path("LD_LIBRARY_PATH", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/install/crtm-2.4.0.1-flagfix-aryg62t/lib", ":")
-prepend_path("DYLD_LIBRARY_PATH", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/install/crtm-2.4.0.1-flagfix-aryg62t/lib", ":")
-prepend_path("CPATH", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/install/crtm-2.4.0.1-flagfix-aryg62t/include", ":")
-prepend_path("CMAKE_PREFIX_PATH", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/install/crtm-2.4.0.1-flagfix-aryg62t/.", ":")
-setenv("crtm_ROOT", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/install/crtm-2.4.0.1-flagfix-aryg62t")
-setenv("CRTM_INC", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/install/crtm-2.4.0.1-flagfix-aryg62t/include")
-setenv("CRTM_LIB", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/install/crtm-2.4.0.1-flagfix-aryg62t/lib/libcrtm.a")
 
 local gsi_binary_source_dir=os.getenv("GSI_BINARY_SOURCE_DIR") or "/home/russ_treadon_hpc_noaa_gov/fix/gsi/20260224"
 pushenv("GSI_BINARY_SOURCE_DIR", gsi_binary_source_dir)
