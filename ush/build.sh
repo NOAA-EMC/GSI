@@ -34,6 +34,13 @@ fi
 module list
 set -x
 
+# Set IntelLLVM flag based on MACHINE_ID
+case ${MACHINE_ID} in
+    gaeac6 | hercules | nimbus | ursa )
+	CMAKE_OPTS+=" -DBUILD_LLVM=ON"
+    ;;		      
+esac
+
 # Set CONTROLPATH variable to user develop installation
 CONTROLPATH="$DIR_ROOT/../develop/install/bin"
 # Collect BUILD Options

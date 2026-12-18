@@ -33,6 +33,7 @@ option(BUILD_MGBF "Build MGBF Library" ON)
 option(BUILD_GSI "Build GSI" ON)
 option(BUILD_ENKF "Build EnKF" ON)
 option(BUILD_REG_TESTING "Build the Regression Testing Suite" OFF)
+option(BUILD_LLVM "Build LLMV" OFF)
 
 # Echo user options
 message(STATUS "OPENMP ................. ${OPENMP}")
@@ -42,6 +43,7 @@ message(STATUS "BUILD_MGBF ............. ${BUILD_MGBF}")
 message(STATUS "BUILD_GSI .............. ${BUILD_GSI}")
 message(STATUS "BUILD_ENKF ............. ${BUILD_ENKF}")
 message(STATUS "BUILD_REG_TESTING ...... ${BUILD_REG_TESTING}")
+message(STATUS "BUILD_LLVM ............. ${BUILD_LLVM}")
 
 # Build components
 add_subdirectory(src)

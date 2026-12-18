@@ -85,8 +85,12 @@ if(TARGET crtm AND NOT TARGET crtm::crtm)
 endif()
 
 # See https://github.com/NOAA-EMC/NCEPLIBS-nemsio/pull/22
-target_link_libraries(nemsio::nemsio INTERFACE w3emc::w3emc_d)
-
+if(BUILD_LLVM)
+  target_link_libraries(nemsio::nemsio INTERFACE w3emc::w3emc_d)
+else()
+  target_link_libraries(nemsio::nemsio INTERFACE w3emc::w3emc_d bacio::bacio_4)
+endif()
+  
 # GSD Cloud Analysis library dependency
 if(USE_GSDCLOUD)
   if(NOT TARGET gsdcloud)
@@ -156,7 +160,13 @@ target_compile_definitions(gsi_fortran_obj PRIVATE ${GSI_Fortran_defs})
 target_link_libraries(gsi_fortran_obj PUBLIC NetCDF::NetCDF_Fortran)
 target_link_libraries(gsi_fortran_obj PUBLIC MPI::MPI_Fortran)
 target_link_libraries(gsi_fortran_obj PUBLIC ${LAPACK_LIBRARIES})
+
+if (BUILD_LLVM)
 target_link_libraries(gsi_fortran_obj PUBLIC bacio::bacio)
+else()
+target_link_libraries(gsi_fortran_obj PUBLIC bacio::bacio_4)
+endif()
+
 target_link_libraries(gsi_fortran_obj PUBLIC sigio::sigio)
 target_link_libraries(gsi_fortran_obj PUBLIC sfcio::sfcio)
 target_link_libraries(gsi_fortran_obj PUBLIC nemsio::nemsio)
