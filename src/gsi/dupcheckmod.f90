@@ -118,8 +118,6 @@ subroutine dupcheck(nobs, nele, data, muse, dup, &
   real(r_kind)                      :: diff_late, diff_lone
   real(r_kind),     dimension(nobs) :: obtime_offset
 
-! equivalence(rstn, cstn)           ! equivalence is obsolete in modern FORTRAN 
-
   if (present(ipres)) then
      ipres_loc = ipres
   else
@@ -138,17 +136,16 @@ subroutine dupcheck(nobs, nele, data, muse, dup, &
 !          in position 8 (preceded by blanks) is intentionally excluded from the comparison.
   rstn(1:nobs) = data(id, 1:nobs)
   cstn = transfer(rstn, cstn)
-! stnid_main = adjustl(cstn)      ! removing the leading space(s)
 
   if ( i_dupobschk_enhanced > 0 ) then    ! dup obs matching with station ID and location
 
-!    set up the arrays used in duplicate obs matching with station ID
+!    set up the arrays used in duplicate obs matching with station ID and location
      l_dupchk_2(1:nobs) = .true.          ! dup obs matching with station ID and location
 
      stn_kloop: do k=1,nobs
         ikx=nint(data(ikxx,k))
         itype=ictype(ikx)
-        if ( i_dupobschk_enhanced == 1 ) then ! For T/Q/W, restrict station ID matching to surface obs only
+        if ( i_dupobschk_enhanced == 1 ) then ! For T/Q/W, restrict station ID matching to surface ob types only
            if ( trim(adjustl(obsname)) == 't' .or.                              &
                 trim(adjustl(obsname)) == 'q' .or.                              &
                 trim(adjustl(obsname)) == 'w' )  then

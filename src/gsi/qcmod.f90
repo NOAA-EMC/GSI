@@ -165,7 +165,7 @@ module qcmod
 !                                         for all other observed variables (gust, howv, cldch, etc.), duplicate obs
 !                                         matching with station IDs is applied to all obs types.
 !                                         Note: "=1" is recommended for running (3D)RTMA to enable this matching 
-!                                               with station IDs for surface type of observations
+!                                               with station IDs for surface obs types
 !                                    > 1: duplicate obs matching with Station IDs is applied to all obs, and
 !                                         all obs types. For T/Q/W, duplicate obs matching with station IDs is
 !                                         applied to surface and upper air obs (e.g., radiosonde, aircraft, satwnd).
@@ -513,7 +513,7 @@ contains
     iasing_cads = .false.
 
     epsdup   = tiny_r_kind      ! tolerance used for Duplicate station matching based solely on lat/lon metadata
-    epsdup_2 = tiny_r_kind      ! tolerance 2 for Duplicate station matching based on station ID
+    epsdup_2 = tiny_r_kind      ! tolerance 2 for Duplicate station matching based on station ID and lat/lon metadata
     i_dupobschk_enhanced = 0    ! disable the duplicate obs matching with station ID, only with obs locations
     l_print_obsqc = .false.     ! verbose mode off in obs-qc check
 
