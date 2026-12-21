@@ -42,6 +42,11 @@ CMAKE_OPTS+=" -DCMAKE_BUILD_TYPE=$BUILD_TYPE"
 # Install destination for built executables, libraries, CMake Package config
 CMAKE_OPTS+=" -DCMAKE_INSTALL_PREFIX=$INSTALL_PREFIX"
 
+# Nimbus modules do not set LD_LIBRARY_PATH, so keep the link-time library
+# directories in the RUNPATH of installed executables.  Without this,
+# install/bin/*.x fail to find libopenblas, libbufr, libnetcdf, etc.
+[[ ${MACHINE_ID} == "nimbus" ]] && CMAKE_OPTS+=" -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=ON"
+
 # Configure for GSI and EnKF
 CMAKE_OPTS+=" -DGSI_MODE=$GSI_MODE -DENKF_MODE=${ENKF_MODE}"
 

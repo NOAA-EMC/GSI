@@ -39,7 +39,7 @@ if [[ -d /scratch3 ]]; then # Hera or Ursa
   fi
 elif [[ -d /gpfs/f6 ]]; then # GaeaC6
   export machine="gaeac6"
-elif [[ -d /lfs/home ]]; then # nimbus
+elif [[ -d /lfs-c1a || -d /lfs-c1b ]]; then # nimbus (/lfs is now the shared dynamic tier, not a per-zone filesystem)
   export machine="nimbus"
 elif [[ -d /work ]]; then # Orion or Hercules
   mount=$(findmnt -n -o SOURCE /home)
@@ -95,21 +95,106 @@ case $machine in
       export accnt="${accnt:-GFS-DEV}"
   ;;
   nimbus)
-      export local_or_default="${local_or_default:-/lfs/home/$LOGNAME}"
-      if [ -d $local_or_default ]; then
-          export noscrub="$local_or_default/noscrub"
-      elif [ -d /lfs/home/$LOGNAME ]; then
-          export noscrub="/lfs/home/$LOGNAME/noscrub"
+      # Nimbus has two independent filesets, /lfs-c1a and /lfs-c1b.  Jobs running
+      # on c1a compute nodes cannot see c1b paths (and vice versa), so everything
+      # must come from the fileset the tests are invoked from.
+      # (/lfs/... is the shared dynamic tier and must never be used here.)
+      nimbus_fs_from_path() {
+          local p
+          p=$(readlink -f "$1" 2>/dev/null) || p="$1"
+          if [[ "$p" =~ ^/lfs-(c1[ab])(/|$) ]]; then
+              echo "${BASH_REMATCH[1]}"
+          fi
+      }
+
+      # Fileset selection order (same idea as modulefiles/gsi_nimbus.oneapi.lua):
+      #   1. NIMBUS_FILESET environment variable (c1a or c1b)
+      #   2. real path of the GSI source tree / build tree (ctest mode)
+      #   3. real path of this script
+      #   4. current working directory
+      nimbus_fileset="${NIMBUS_FILESET:-}"
+      if [[ -z "$nimbus_fileset" ]]; then
+          for nimbus_p in "${gsisrc:-}" "${builddir:-}" "${BASH_SOURCE[0]:-}" "$PWD"; do
+              [[ -n "$nimbus_p" ]] || continue
+              nimbus_fileset=$(nimbus_fs_from_path "$nimbus_p")
+              [[ -n "$nimbus_fileset" ]] && break
+          done
+      fi
+      if [[ "$nimbus_fileset" != "c1a" && "$nimbus_fileset" != "c1b" ]]; then
+          echo "ERROR: cannot determine Nimbus fileset (got '${nimbus_fileset}')."
+          echo "       Run from /lfs-c1a or /lfs-c1b, or set NIMBUS_FILESET to c1a or c1b.  ABORT!"
+          exit 1
+      fi
+      export NIMBUS_FILESET="$nimbus_fileset"   # also forwarded to batch jobs by ush/sub_nimbus
+      nimbus_root="/lfs-${NIMBUS_FILESET}"
+
+      # Work area.  The directory name under work/ need not equal $USER
+      # (e.g. USER=first_last_hpc_noaa_gov, work dir first_last).
+      # Override with NIMBUS_WORK=<full path>.
+      nimbus_work="${NIMBUS_WORK:-}"
+      if [[ -z "$nimbus_work" ]]; then
+          for nimbus_n in "${USER:-}" "${USER%_hpc_noaa_gov}" "${LOGNAME:-}"; do
+              if [[ -n "$nimbus_n" && -d "$nimbus_root/work/$nimbus_n" ]]; then
+                  nimbus_work="$nimbus_root/work/$nimbus_n"
+                  break
+              fi
+          done
+      fi
+      if [[ -z "$nimbus_work" || ! -d "$nimbus_work" ]]; then
+          echo "ERROR: no work directory found under $nimbus_root/work for user '${USER}' (tried \$USER, \$USER without _hpc_noaa_gov, \$LOGNAME)."
+          echo "       Set NIMBUS_WORK to your work directory.  ABORT!"
+          exit 1
+      fi
+      export nimbus_work
+
+      # Slurm partition depends on the fileset: c1a jobs run in "compute",
+      # c1b jobs run in "compute-c1b".  Override with partition=<name>.
+      if [[ "$NIMBUS_FILESET" = "c1b" ]]; then
+          export partition="${partition:-compute-c1b}"
+      else
+          export partition="${partition:-compute}"
       fi
 
       export queue="${queue:-dev}"
       export group="${group:-global}"
+      export noscrub="${noscrub:-$nimbus_work/noscrub}"
       if [[ "$cmaketest" = "false" ]]; then
-	  export basedir="/lfs/home/$LOGNAME/gsi"
+          export basedir="${basedir:-$nimbus_work/git/gsi}"
       fi
-      export ptmp="${ptmp:-/lfs/home/$LOGNAME/stmp/$ptmpName}"
+      export ptmp="${ptmp:-$nimbus_work/stmp/$ptmpName}"
 
-      export casesdir="${casesdir:-/lfs/home/russ_treadon_hpc_noaa_gov/CASES/regtest}"
+      # Canned case data.  For now it is fixed to the CASES tree in the home
+      # directory of the fileset being used.  Override with casesdir=<path>.
+      export casesdir="${casesdir:-/home/russ_treadon_hpc_noaa_gov/home-${NIMBUS_FILESET}/CASES/regtest}"
+
+      # Guard rails: refuse the dynamic tier and paths on the other fileset,
+      # and fail early (not silently) when required inputs are missing.
+      other_fs="c1a"; [[ "$NIMBUS_FILESET" = "c1a" ]] && other_fs="c1b"
+      for nimbus_v in noscrub ptmp casesdir basedir; do
+          nimbus_val="${!nimbus_v:-}"
+          [[ -n "$nimbus_val" ]] || continue
+          if [[ "$nimbus_val" == /lfs/* ]]; then
+              echo "ERROR: $nimbus_v=$nimbus_val is on /lfs (shared dynamic tier); use /lfs-${NIMBUS_FILESET}/... instead.  ABORT!"
+              exit 1
+          fi
+          nimbus_real=$(readlink -f "$nimbus_val" 2>/dev/null || echo "$nimbus_val")
+          if [[ "$nimbus_real" == /lfs-${other_fs}/* ]]; then
+              echo "ERROR: $nimbus_v=$nimbus_val is on fileset $other_fs but this run uses $NIMBUS_FILESET; compute nodes cannot see it.  ABORT!"
+              exit 1
+          fi
+      done
+      if [[ ! -d "$casesdir" ]]; then
+          echo "ERROR: canned case directory casesdir=$casesdir does not exist.  ABORT!"
+          exit 1
+      fi
+      mkdir -p "$(dirname "$ptmp")" "$noscrub" || { echo "ERROR: cannot create $(dirname "$ptmp") or $noscrub.  ABORT!"; exit 1; }
+      if [[ "$cmaketest" = "false" && ! -d "$basedir" ]]; then
+          echo "ERROR: basedir=$basedir does not exist.  ABORT!"
+          exit 1
+      fi
+      echo "Nimbus fileset: $NIMBUS_FILESET  work: $nimbus_work  casesdir: $casesdir"
+      unset nimbus_p nimbus_n nimbus_v nimbus_val nimbus_real other_fs
+
       export check_resource="no"
       export accnt="${accnt:-GFS-DEV}"
   ;;
