@@ -4,6 +4,7 @@ help([[
 prepend_path("MODULEPATH", "/opt/intel/oneapi/mpi/2021.18/etc/modulefiles/mpi")
 prepend_path("MODULEPATH", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/nco-sci-oneapi-2026.1.0/modules_flat/Core")
 prepend_path("MODULEPATH", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/g2-3.4.5-oneapi-2026.1.0-addon/modules_flat/Core")
+prepend_path("MODULEPATH", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/modules_flat/Core")
 
 local stack_intel_mpi_ver=os.getenv("stack_intel_mpi_ver") or "2021.18"
 local cmake_ver=os.getenv("cmake_ver") or "3.31.11"
@@ -29,7 +30,10 @@ local sfcio_ver=os.getenv("sfcio_ver") or "1.4.2"
 local nemsio_ver=os.getenv("nemsio_ver") or "2.5.5"
 local wrf_io_ver=os.getenv("wrf_io_ver") or "1.3.0"
 local ncio_ver=os.getenv("ncio_ver") or "1.1.2"
-local crtm_ver=os.getenv("crtm_ver") or "2.4.0.1"
+local crtm_ver=os.getenv("crtm_ver") or "2.4.0.1-flagfix"
+if crtm_ver == "2.4.0.1" then
+  crtm_ver = "2.4.0.1-flagfix"
+end
 local crtm_fix_ver=os.getenv("crtm_fix_ver") or "2.4.0.1_emc"
 local gsi_ncdiag_ver=os.getenv("gsi_ncdiag_ver") or "1.1.3"
 
