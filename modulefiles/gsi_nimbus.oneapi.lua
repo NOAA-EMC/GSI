@@ -2,7 +2,9 @@ help([[
 ]])
 
 prepend_path("MODULEPATH", "/opt/intel/oneapi/mpi/2021.18/etc/modulefiles/mpi")
-prepend_path("MODULEPATH", "/lfs/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/modules_flat/Core")
+prepend_path("MODULEPATH", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/nco-sci-oneapi-2026.1.0/modules_flat/Core")
+prepend_path("MODULEPATH", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/g2-3.4.5-oneapi-2026.1.0-addon/modules_flat/Core")
+prepend_path("MODULEPATH", "/lfs-c1b/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/modules_flat/Core")
 
 local stack_intel_mpi_ver=os.getenv("stack_intel_mpi_ver") or "2021.18"
 local cmake_ver=os.getenv("cmake_ver") or "3.31.11"
@@ -29,6 +31,9 @@ local nemsio_ver=os.getenv("nemsio_ver") or "2.5.5"
 local wrf_io_ver=os.getenv("wrf_io_ver") or "1.3.0"
 local ncio_ver=os.getenv("ncio_ver") or "1.1.2"
 local crtm_ver=os.getenv("crtm_ver") or "2.4.0.1-flagfix"
+if crtm_ver == "2.4.0.1" then
+  crtm_ver = "2.4.0.1-flagfix"
+end
 local crtm_fix_ver=os.getenv("crtm_fix_ver") or "2.4.0.1_emc"
 local gsi_ncdiag_ver=os.getenv("gsi_ncdiag_ver") or "1.1.3"
 
@@ -54,20 +59,25 @@ load(pathJoin("gsi-ncdiag", gsi_ncdiag_ver))
 
 load(pathJoin("openblas", openblas_ver))
 
+local ncio_root=os.getenv("ncio_ROOT")
+if ncio_root then
+  ncio_root=ncio_root:gsub("^/work/", "/lfs-c1b/work/")
+  setenv("ncio_ROOT", ncio_root)
+  prepend_path("CMAKE_PREFIX_PATH", ncio_root)
+  setenv("NCIO_INC", pathJoin(ncio_root, "include"))
+  setenv("NCIO_LIB", pathJoin(ncio_root, "lib64/libncio.a"))
+  setenv("NCIO_LIBDIR", pathJoin(ncio_root, "lib64/libncio.a"))
+end
+local cmake_prefix=os.getenv("CMAKE_PREFIX_PATH")
+if cmake_prefix then
+  setenv("CMAKE_PREFIX_PATH", cmake_prefix:gsub("/work/alexander_richert/", "/lfs-c1b/work/alexander_richert/"))
+end
+
 setenv("CC","mpiicx")
 setenv("CXX","mpiicpx")
 setenv("FC","mpiifx")
 
--- TODO:  Remove when official oneAPI crtm is updated on Nimbus
-prepend_path("LD_LIBRARY_PATH", "/lfs/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/install/crtm-2.4.0.1-flagfix-aryg62t/lib", ":")
-prepend_path("DYLD_LIBRARY_PATH", "/lfs/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/install/crtm-2.4.0.1-flagfix-aryg62t/lib", ":")
-prepend_path("CPATH", "/lfs/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/install/crtm-2.4.0.1-flagfix-aryg62t/include", ":")
-prepend_path("CMAKE_PREFIX_PATH", "/lfs/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/install/crtm-2.4.0.1-flagfix-aryg62t/.", ":")
-setenv("crtm_ROOT", "/lfs/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/install/crtm-2.4.0.1-flagfix-aryg62t")
-setenv("CRTM_INC", "/lfs/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/install/crtm-2.4.0.1-flagfix-aryg62t/include")
-setenv("CRTM_LIB", "/lfs/work/alexander_richert/stack/spack-stack/envs/crtm-2.4.0.1-flags-oneapi-2026.1.0-addon/install/crtm-2.4.0.1-flagfix-aryg62t/lib/libcrtm.a")
-
-local gsi_binary_source_dir=os.getenv("GSI_BINARY_SOURCE_DIR") or "/home/russ_treadon_hpc_noaa_gov/fix/gsi/20260224"
+local gsi_binary_source_dir=os.getenv("GSI_BINARY_SOURCE_DIR") or "/lfs-c1b/work/global-workflow-data/global_workflow_ics/fix/gsi/20251105"
 pushenv("GSI_BINARY_SOURCE_DIR", gsi_binary_source_dir)
 
 whatis("Description: GSI environment on Nimbus with Intel Compilers")
